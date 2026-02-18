@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>待办事项 - Todo App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 待办事项</h1>
+            <div class="stats">
+                <span class="stat-item">
+                    <span class="stat-number" id="pending-count">0</span>
+                    <span class="stat-label">未完成</span>
+                </span>
+                <span class="stat-divider">|</span>
+                <span class="stat-item">
+                    <span class="stat-number" id="completed-count">0</span>
+                    <span class="stat-label">已完成</span>
+                </span>
+            </div>
+            <!-- 清空已完成按钮 -->
+            <button id="clear-completed-btn" class="btn btn-secondary btn-small">
+                🗑️ 清空已完成
+            </button>
+        </header>
+
+        <!-- 添加任务区域 -->
+        <section class="add-task-section">
+            <div class="input-group">
+                <input 
+                    type="text" 
+                    id="task-input" 
+                    placeholder="今天要做什么..." 
+                    autocomplete="off"
+                >
+                <input 
+                    type="text" 
+                    id="tag-input" 
+                    placeholder="标签 (可选)" 
+                    class="tag-input"
+                    autocomplete="off"
+                >
+                <button id="add-btn" class="btn btn-primary">添加</button>
+            </div>
+        </section>
+
+        <!-- 标签筛选区域 -->
+        <section class="filter-section">
+            <div class="filter-tags" id="filter-tags">
+                <button class="filter-tag active" data-tag="all">全部</button>
+            </div>
+        </section>
+
+        <!-- 任务列表区域 -->
+        <section class="task-list-section">
+            <ul id="task-list" class="task-list">
+                <!-- 任务项将通过JS动态生成 -->
+            </ul>
+            <div id="empty-state" class="empty-state">
+                <p>暂无任务，添加一个开始吧！✨</p>
+            </div>
+        </section>
+
+        <!-- 测试面板（开发时使用） -->
+        <section class="test-panel" id="test-panel">
+            <h3>🧪 自动化测试</h3>
+            <button class="btn btn-test" onclick="runAllTests()">运行全部测试</button>
+            <div id="test-results" class="test-results"></div>
+        </section>
+    </div>
+
+    <!-- 编辑任务模态框 -->
+    <div class="modal" id="edit-modal">
+        <div class="modal-content">
+            <h3>编辑任务</h3>
+            <input type="text" id="edit-task-input" placeholder="任务内容">
+            <input type="text" id="edit-tag-input" placeholder="标签">
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="cancel-edit">取消</button>
+                <button class="btn btn-primary" id="save-edit">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
